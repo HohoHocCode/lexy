@@ -6,6 +6,19 @@
 #include <doctest/doctest.h>
 #include <lexy/input/string_input.hpp>
 
+TEST_CASE("input_location ordering")
+{
+    auto input = lexy::zstring_input("ab\nc");
+    auto a     = lexy::get_input_location(input, input.data());
+    auto b     = lexy::get_input_location(input, input.data() + 1);
+    auto c     = lexy::get_input_location(input, input.data() + 3);
+
+    CHECK(a < b);
+    CHECK(b < c);
+    CHECK_FALSE(a < a);
+    CHECK_FALSE(c < b);
+}
+
 TEST_CASE("get_input_location()")
 {
     auto verify
